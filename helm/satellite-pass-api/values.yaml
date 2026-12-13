@@ -1,7 +1,8 @@
 replicaCount: 2
 
 image:
-  repository: ghcr.io/aniruddha-navale/satellite-pass-api
+  # Set to <acr_login_server>/satellite-pass-api (see terraform output) when deploying.
+  repository: satellite-pass-api
   tag: "0.1.0"
   pullPolicy: IfNotPresent
 
