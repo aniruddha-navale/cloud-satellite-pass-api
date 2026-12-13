@@ -1,0 +1,6 @@
+apiVersion: v2
+name: satellite-pass-api
+description: REST API for satellite pass predictions
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

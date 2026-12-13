@@ -1,0 +1,28 @@
+replicaCount: 2
+
+image:
+  repository: ghcr.io/aniruddha-navale/satellite-pass-api
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+env:
+  TLE_GROUP: stations
+  TLE_CACHE_SECONDS: "3600"
+
+service:
+  type: ClusterIP
+  port: 80
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 70
