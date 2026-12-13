@@ -53,13 +53,15 @@ terraform apply -var subscription_id=<your-subscription-id>
 # 2. Cluster credentials
 $(terraform output -raw get_credentials_command)
 
-# 3. Application
+# 3. Build the image inside the registry created by Terraform
+ACR=$(terraform output -raw acr_login_server)
+az acr build --registry ${ACR%%.*} --image satellite-pass-api:0.1.0 ..
+
+# 4. Application (the cluster pulls from ACR through its managed identity)
 helm upgrade --install satpass ../helm/satellite-pass-api \
-  --set image.repository=ghcr.io/aniruddha-navale/satellite-pass-api --set image.tag=0.1.0
+  --set image.repository=$ACR/satellite-pass-api --set image.tag=0.1.0
 kubectl port-forward svc/satpass 8080:80
 ```
-
-To use the private registry created by Terraform instead, push the image to `$(terraform output -raw acr_login_server)` and set `image.repository` accordingly; the cluster can already pull from it through its managed identity.
 
 ## Security and reliability choices
 
@@ -77,7 +79,7 @@ Every push runs four jobs:
 | Job | Checks |
 | --- | --- |
 | `test` | Ruff lint and pytest (API contract, validation, error codes, pass results against a reference case) |
-| `container` | Docker build, smoke test of the running container, Trivy scan failing on fixable critical CVEs, publish to GitHub Container Registry |
+| `container` | Docker build, smoke test of the running container, Trivy scan failing on fixable critical CVEs |
 | `helm` | `helm lint` and Kubernetes schema validation of the rendered manifests with kubeconform |
 | `terraform` | `terraform fmt -check`, `init` and `validate` |
 
