@@ -23,9 +23,6 @@ jobs:
   container:
     needs: test
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      packages: write
     steps:
       - uses: actions/checkout@v4
       - name: Build image
@@ -40,14 +37,6 @@ jobs:
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest \
             image --severity CRITICAL --ignore-unfixed --exit-code 1 satellite-pass-api:ci
-      - name: Publish image to GitHub Container Registry
-        if: github.event_name == 'push'
-        run: |
-          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          for tag in 0.1.0 latest; do
-            docker tag satellite-pass-api:ci ghcr.io/aniruddha-navale/satellite-pass-api:$tag
-            docker push ghcr.io/aniruddha-navale/satellite-pass-api:$tag
-          done
 
   helm:
     runs-on: ubuntu-latest
