@@ -36,13 +36,10 @@ jobs:
           for i in $(seq 1 30); do curl -fsS http://localhost:8000/health && break; sleep 1; done
           curl -fsS http://localhost:8000/openapi.json > /dev/null
           docker logs api
-      - name: Scan image for vulnerabilities
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: satellite-pass-api:ci
-          severity: CRITICAL
-          ignore-unfixed: true
-          exit-code: "1"
+      - name: Scan image for vulnerabilities (Trivy)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:latest \
+            image --severity CRITICAL --ignore-unfixed --exit-code 1 satellite-pass-api:ci
       - name: Publish image to GitHub Container Registry
         if: github.event_name == 'push'
         run: |
