@@ -1,10 +1,10 @@
 # Satellite Pass API
 
-[![CI](https://github.com/aniruddha-navale/satellite-pass-api/actions/workflows/ci.yml/badge.svg)](https://github.com/aniruddha-navale/satellite-pass-api/actions/workflows/ci.yml)
+[![CI](https://github.com/aniruddha-navale/cloud-satellite-pass-api/actions/workflows/ci.yml/badge.svg)](https://github.com/aniruddha-navale/cloud-satellite-pass-api/actions/workflows/ci.yml)
 
 A containerised REST API that predicts when a satellite is visible from a ground station, with everything needed to run it on Kubernetes in Azure: a hardened Docker image, a Helm chart with autoscaling, Terraform for AKS and a container registry, and a CI pipeline that tests, scans and validates every layer.
 
-The orbital mechanics come from my [orbit-pass-predictor](https://github.com/aniruddha-navale/orbit-pass-predictor) package (SGP4 with CelesTrak data, validated against Vallado test cases and Skyfield); this repository is about serving it reliably.
+The orbital mechanics come from my [space-orbit-pass-predictor](https://github.com/aniruddha-navale/space-orbit-pass-predictor) package (SGP4 with CelesTrak data, validated against Vallado test cases and Skyfield); this repository is about serving it reliably.
 
 ## API
 
