@@ -98,7 +98,7 @@ terraform/                        Azure resource group, ACR, AKS, role assignmen
 
 ## Author
 
-Aniruddha Navale, MSc Space Technologies and Business, University of Luxembourg. AWS DevOps Engineer Professional and Azure DevOps Engineer Expert certified. Built in December 2026.
+Anirudha Navale, MSc Space Technologies and Business, University of Luxembourg. AWS DevOps Engineer Professional and Azure DevOps Engineer Expert certified. Built in December 2026.
 
 ## License
 
